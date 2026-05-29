@@ -1,0 +1,2270 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Química — Propriedades Coligativas & Termoquímica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ── TOKENS ──────────────────────────────── */
+        :root {
+            --paper: #f3ede2;
+            --paper2: #ede6d7;
+            --cream: #e8e0ce;
+            --ink: #160e04;
+            --ink2: #3a2d1e;
+            --muted: #8a7860;
+            --faint: #f9f5ee;
+            --border: #cfc3ad;
+            --green: #153d26;
+            --green2: #1e5535;
+            --green-l: rgba(21,61,38,.07);
+            --green-b: rgba(21,61,38,.2);
+            --rust: #7a2000;
+            --rust2: #9b2f00;
+            --rust-l: rgba(122,32,0,.07);
+            --rust-b: rgba(122,32,0,.2);
+            --gold: #b8870e;
+            --gold-l: rgba(184,135,14,.1);
+            --gold-b: rgba(184,135,14,.3);
+            --sky: #1a4a6b;
+            --sky-l: rgba(26,74,107,.08);
+            --display: 'Cormorant Garamond', serif;
+            --sans: 'DM Sans', sans-serif;
+            --mono: 'DM Mono', monospace;
+        }
+
+        /* ── RESET ───────────────────────────────── */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── FRAÇÕES ─────────────────────────────── */
+        .fr {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1.2;
+            font-family: var(--mono);
+            margin: 0 3px;
+        }
+
+            .fr .n {
+                border-bottom: 1.5px solid currentColor;
+                padding: 0 5px 3px;
+                text-align: center;
+                min-width: 22px;
+            }
+
+            .fr .d {
+                padding: 3px 5px 0;
+                text-align: center;
+                min-width: 22px;
+            }
+
+            .fr.lg {
+                font-size: 1.15em;
+            }
+
+            .fr.sm {
+                font-size: .82em;
+            }
+
+        sub, sup {
+            font-size: .72em;
+        }
+
+        sub {
+            vertical-align: sub;
+        }
+
+        sup {
+            vertical-align: super;
+        }
+
+        /* ── HERO ────────────────────────────────── */
+        .hero {
+            background: var(--green);
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 520px;
+        }
+
+        @media(max-width:680px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-left {
+            padding: 64px 48px 64px 52px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid rgba(255,255,255,.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-right {
+            padding: 64px 52px 64px 48px;
+            background: rgba(0,0,0,.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .hero-eyebrow {
+            font-family: var(--mono);
+            font-size: .7rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.4);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-family: var(--display);
+            font-size: clamp(2.6rem,5.5vw,4.2rem);
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.08;
+            letter-spacing: -.01em;
+        }
+
+            .hero h1 em {
+                color: rgba(255,255,255,.45);
+                font-style: italic;
+                font-weight: 400;
+            }
+
+        .hero-divider {
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+            margin: 28px 0;
+        }
+
+        .hero-desc {
+            color: rgba(255,255,255,.55);
+            font-size: .93rem;
+            max-width: 340px;
+            line-height: 1.65;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 32px;
+        }
+
+        .hero-tag {
+            font-family: var(--mono);
+            font-size: .68rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.5);
+            border: 1px solid rgba(255,255,255,.15);
+            padding: 5px 12px;
+            border-radius: 2px;
+            text-decoration: none;
+            transition: all .2s;
+        }
+
+            .hero-tag:hover {
+                background: rgba(255,255,255,.08);
+                color: rgba(255,255,255,.85);
+            }
+
+        .hero-index {
+            font-family: var(--display);
+            font-style: italic;
+            color: rgba(255,255,255,.18);
+            font-size: .88rem;
+            margin-bottom: 14px;
+        }
+
+        .hero-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .hn-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            transition: all .2s;
+        }
+
+            .hn-item:last-child {
+                border-bottom: none;
+            }
+
+            .hn-item:hover .hn-label {
+                color: #fff;
+            }
+
+            .hn-item:hover .hn-num {
+                color: var(--gold);
+            }
+
+        .hn-num {
+            font-family: var(--mono);
+            font-size: .68rem;
+            color: rgba(255,255,255,.25);
+            letter-spacing: .08em;
+            min-width: 22px;
+        }
+
+        .hn-label {
+            color: rgba(255,255,255,.5);
+            font-size: .88rem;
+        }
+
+        /* ── STICKY NAV ──────────────────────────── */
+        .snav {
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            background: var(--green);
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            padding: 0 48px;
+        }
+
+        .snav-inner {
+            display: flex;
+            height: 44px;
+            align-items: stretch;
+            max-width: 1080px;
+            margin: 0 auto;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+            .snav-inner::-webkit-scrollbar {
+                display: none;
+            }
+
+        .sn {
+            font-family: var(--mono);
+            font-size: .67rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.35);
+            text-decoration: none;
+            padding: 0 18px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid transparent;
+            transition: all .18s;
+            flex-shrink: 0;
+        }
+
+            .sn:hover {
+                color: rgba(255,255,255,.7);
+            }
+
+            .sn.on {
+                color: #fff;
+                border-color: var(--gold);
+            }
+
+        .prog {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            background: var(--gold);
+            width: 0%;
+            transition: width .25s;
+        }
+
+        /* ── PAGE WRAP ───────────────────────────── */
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        @media(max-width:640px) {
+            .wrap {
+                padding: 0 22px;
+            }
+
+            .snav {
+                padding: 0 22px;
+            }
+        }
+
+        /* ── SEÇÃO HEADER ────────────────────────── */
+        .sec {
+            padding: 80px 0 64px;
+            position: relative;
+        }
+
+            .sec + .sec {
+                border-top: 1px solid var(--border);
+            }
+
+        .sec-num {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            font-family: var(--display);
+            font-style: italic;
+            font-size: clamp(100px,16vw,160px);
+            font-weight: 700;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(0,0,0,.06);
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+            letter-spacing: -.05em;
+        }
+
+        .sec-label {
+            font-family: var(--mono);
+            font-size: .67rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .sec-label::before {
+                content: '';
+                display: block;
+                width: 24px;
+                height: 1px;
+                background: var(--muted);
+            }
+
+        .sec-title {
+            font-family: var(--display);
+            font-size: clamp(2rem,4.5vw,3rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+            .sec-title em {
+                font-style: italic;
+            }
+
+        .sec-sub {
+            color: var(--muted);
+            font-size: .92rem;
+            max-width: 520px;
+            margin-bottom: 36px;
+        }
+
+        /* ── CONCEITO BLOCO ──────────────────────── */
+        .conceito {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        @media(max-width:620px) {
+            .conceito {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .conceito-text {
+            padding: 28px 32px;
+            background: var(--faint);
+        }
+
+        .conceito-aside {
+            padding: 28px 24px;
+            background: var(--cream);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .conceito-title {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink2);
+            margin-bottom: 9px;
+        }
+
+        .conceito-text p {
+            font-size: .9rem;
+            color: var(--ink2);
+            line-height: 1.72;
+        }
+
+        .aside-label {
+            font-family: var(--mono);
+            font-size: .62rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        /* ── FORMULA CALLOUT ─────────────────────── */
+        .formula-callout {
+            background: var(--ink);
+            color: #fff;
+            padding: 28px 32px;
+            border-radius: 2px;
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .formula-callout::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 4px;
+                height: 100%;
+                background: var(--gold);
+            }
+
+        .fc-label {
+            font-family: var(--mono);
+            font-size: .62rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.35);
+            margin-bottom: 14px;
+        }
+
+        .fc-eq {
+            font-family: var(--mono);
+            font-size: 1.5rem;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            letter-spacing: .02em;
+            margin-bottom: 16px;
+        }
+
+        .fc-vars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 4px;
+        }
+
+        .fc-var {
+            font-size: .8rem;
+            color: rgba(255,255,255,.5);
+        }
+
+            .fc-var strong {
+                color: rgba(255,255,255,.85);
+                font-family: var(--mono);
+                font-size: .85rem;
+            }
+
+        /* ── FORMULA GREEN / RUST ────────────────── */
+        .formula-green {
+            background: var(--green);
+            color: #fff;
+            padding: 22px 28px;
+            border-radius: 2px;
+            margin: 18px 0;
+        }
+
+        .formula-rust {
+            background: var(--rust);
+            color: #fff;
+            padding: 22px 28px;
+            border-radius: 2px;
+            margin: 18px 0;
+        }
+
+            .formula-green .fc-label, .formula-rust .fc-label {
+                color: rgba(255,255,255,.35);
+                margin-bottom: 10px;
+            }
+
+        .formula-green .fc-eq {
+            font-size: 1.3rem;
+        }
+
+        .formula-rust .fc-eq {
+            font-size: 1.3rem;
+            color: #ffd4a8;
+        }
+
+        .formula-green .fr, .formula-rust .fr {
+            font-size: 1.1rem;
+        }
+
+        /* ── HIGHLIGHT ───────────────────────────── */
+        .hl {
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-size: .9rem;
+            border-radius: 1px;
+        }
+
+            .hl.g {
+                background: var(--green-l);
+                border-left: 3px solid var(--green);
+            }
+
+            .hl.r {
+                background: var(--rust-l);
+                border-left: 3px solid var(--rust);
+            }
+
+            .hl.d {
+                background: var(--gold-l);
+                border-left: 3px solid var(--gold);
+            }
+
+            .hl.s {
+                background: var(--sky-l);
+                border-left: 3px solid var(--sky);
+            }
+
+            .hl.n {
+                background: var(--paper2);
+                border-left: 3px solid var(--border);
+            }
+
+            .hl.g strong {
+                color: var(--green);
+            }
+
+            .hl.r strong {
+                color: var(--rust);
+            }
+
+            .hl.d strong {
+                color: var(--gold);
+            }
+
+            .hl.s strong {
+                color: var(--sky);
+            }
+
+        /* ── TABS ────────────────────────────────── */
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            font-family: var(--sans);
+            font-size: .84rem;
+            font-weight: 500;
+            color: var(--muted);
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-bottom: -2px;
+            border-bottom: 2px solid transparent;
+            transition: all .18s;
+        }
+
+            .tab-btn:hover {
+                color: var(--ink);
+            }
+
+            .tab-btn.on {
+                color: var(--green);
+                border-color: var(--green);
+            }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn .2s ease;
+        }
+
+            .tab-content.on {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── TABELA VALORES ──────────────────────── */
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .88rem;
+            margin: 14px 0;
+        }
+
+            .tbl th {
+                font-family: var(--mono);
+                font-size: .67rem;
+                text-transform: uppercase;
+                letter-spacing: .09em;
+                color: var(--muted);
+                padding: 10px 14px;
+                border-bottom: 2px solid var(--border);
+                text-align: center;
+                background: var(--faint);
+            }
+
+            .tbl td {
+                padding: 10px 14px;
+                border-bottom: 1px solid var(--cream);
+                text-align: center;
+                color: var(--ink2);
+            }
+
+            .tbl tr:last-child td {
+                border-bottom: none;
+            }
+
+            .tbl tr:hover td {
+                background: var(--faint);
+            }
+
+            .tbl td:first-child {
+                text-align: left;
+                font-weight: 500;
+                color: var(--ink);
+                font-family: var(--mono);
+            }
+
+        /* ── DOIS COLUNAS ────────────────────────── */
+        .duo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 18px 0;
+        }
+
+        .trio {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0;
+        }
+
+        @media(max-width:600px) {
+            .duo, .trio {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── BLOCK ───────────────────────────────── */
+        .block {
+            background: var(--faint);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 2px;
+        }
+
+        .block-title {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: .95rem;
+            color: var(--ink);
+            margin-bottom: 9px;
+        }
+
+        .block p, .block li {
+            font-size: .88rem;
+            color: var(--ink2);
+            line-height: 1.7;
+        }
+
+        /* ── LISTA ───────────────────────────────── */
+        ul.lst {
+            list-style: none;
+            padding: 0;
+        }
+
+            ul.lst li {
+                padding: 7px 0 7px 20px;
+                position: relative;
+                font-size: .9rem;
+                color: var(--ink2);
+                border-bottom: 1px solid var(--cream);
+            }
+
+                ul.lst li:last-child {
+                    border-bottom: none;
+                }
+
+                ul.lst li::before {
+                    content: '—';
+                    position: absolute;
+                    left: 0;
+                    color: var(--muted);
+                    font-size: .85rem;
+                }
+
+            ul.lst.g li::before {
+                color: var(--green);
+                content: '↗';
+            }
+
+            ul.lst.r li::before {
+                color: var(--rust);
+                content: '↘';
+            }
+
+        /* ── ENTALPIA DIAGRAM SVG WRAP ───────────── */
+        .diag-wrap {
+            background: var(--faint);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 20px;
+            margin: 18px 0;
+        }
+
+        .diag-label {
+            font-family: var(--mono);
+            font-size: .62rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 10px;
+        }
+
+        /* ── HESS TABLE ──────────────────────────── */
+        .hess-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--cream);
+            font-size: .9rem;
+        }
+
+            .hess-step:last-child {
+                border-bottom: none;
+            }
+
+        .hess-num {
+            font-family: var(--mono);
+            color: var(--muted);
+            font-size: .75rem;
+            min-width: 20px;
+        }
+
+        .hess-eq {
+            flex: 1;
+            color: var(--ink2);
+            font-family: var(--mono);
+            font-size: .85rem;
+        }
+
+        .hess-dh {
+            font-family: var(--mono);
+            color: var(--rust);
+            font-size: .85rem;
+            white-space: nowrap;
+        }
+
+            .hess-dh.ex {
+                color: var(--rust);
+            }
+
+            .hess-dh.en {
+                color: var(--sky);
+            }
+
+        .hess-total {
+            background: var(--ink);
+            color: #fff;
+            padding: 14px 16px;
+            border-radius: 0 0 2px 2px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-size: .9rem;
+        }
+
+            .hess-total .hess-eq {
+                color: rgba(255,255,255,.8);
+            }
+
+            .hess-total .hess-dh {
+                color: var(--gold);
+            }
+
+        /* ── ACCORDION ───────────────────────────── */
+        .acc {
+            border-bottom: 1px solid var(--border);
+        }
+
+            .acc:first-child {
+                border-top: 1px solid var(--border);
+            }
+
+        .acc-btn {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--ink);
+            padding: 16px 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-family: var(--display);
+            font-size: 1rem;
+            font-weight: 600;
+            transition: color .18s;
+        }
+
+            .acc-btn:hover {
+                color: var(--green);
+            }
+
+            .acc-btn .ch {
+                color: var(--muted);
+                font-size: .72rem;
+                transition: transform .3s;
+            }
+
+        .acc.open .ch {
+            transform: rotate(180deg);
+        }
+
+        .acc-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .35s ease;
+        }
+
+        .acc.open .acc-body {
+            max-height: 1200px;
+        }
+
+        .acc-content {
+            padding: 0 0 20px;
+            font-size: .9rem;
+            color: var(--ink2);
+            line-height: 1.72;
+        }
+
+        /* ── CHEAT SHEET ─────────────────────────── */
+        .cheatsheet {
+            background: var(--ink);
+            margin: 0 -48px;
+            padding: 64px 48px;
+        }
+
+        @media(max-width:640px) {
+            .cheatsheet {
+                margin: 0 -22px;
+                padding: 48px 22px;
+            }
+        }
+
+        .cs-title {
+            font-family: var(--display);
+            font-style: italic;
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .cs-sub {
+            font-family: var(--mono);
+            font-size: .68rem;
+            color: rgba(255,255,255,.3);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        .cs-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 1px;
+            background: rgba(255,255,255,.08);
+        }
+
+        @media(max-width:600px) {
+            .cs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:380px) {
+            .cs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cs-cell {
+            background: var(--ink);
+            padding: 20px;
+            transition: background .18s;
+        }
+
+            .cs-cell:hover {
+                background: rgba(255,255,255,.03);
+            }
+
+        .cs-cell-label {
+            font-family: var(--mono);
+            font-size: .62rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            color: rgba(255,255,255,.28);
+            margin-bottom: 8px;
+        }
+
+        .cs-cell-f {
+            font-family: var(--mono);
+            font-size: 1.1rem;
+            color: var(--gold);
+            line-height: 1.3;
+        }
+
+            .cs-cell-f .fr .n, .cs-cell-f .fr .d {
+                font-size: .95em;
+            }
+
+        /* ── CHECKLIST ───────────────────────────── */
+        .cl-section {
+            margin-bottom: 24px;
+        }
+
+        .cl-head {
+            font-family: var(--display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4px;
+        }
+
+        .cli {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--cream);
+            cursor: pointer;
+            user-select: none;
+        }
+
+            .cli:last-child {
+                border-bottom: none;
+            }
+
+        .cb {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--border);
+            border-radius: 2px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            transition: all .2s;
+            font-size: .6rem;
+        }
+
+        .cli.chk .cb {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        .cli.chk .cl {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .cl {
+            font-size: .88rem;
+            color: var(--ink2);
+        }
+
+        /* ── QUIZ ────────────────────────────────── */
+        .quiz-shell {
+            background: var(--paper2);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 40px;
+            margin-top: 0;
+            position: relative;
+        }
+
+            .quiz-shell::before {
+                content: 'QUÍMICA';
+                position: absolute;
+                right: 24px;
+                top: 20px;
+                font-family: var(--display);
+                font-style: italic;
+                font-size: 80px;
+                font-weight: 700;
+                color: rgba(0,0,0,.04);
+                line-height: 1;
+                pointer-events: none;
+                letter-spacing: -.03em;
+            }
+
+        .quiz-head {
+            font-family: var(--display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 3px;
+        }
+
+        .quiz-sub {
+            font-family: var(--mono);
+            font-size: .68rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .qblock {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 24px;
+            display: none;
+        }
+
+            .qblock.on {
+                display: block;
+                animation: fadeIn .22s ease;
+            }
+
+        .qnum {
+            font-family: var(--mono);
+            font-size: .65rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .qtext {
+            font-size: .95rem;
+            color: var(--ink);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .opts {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .opt {
+            background: var(--faint);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: .87rem;
+            text-align: left;
+            color: var(--ink2);
+            font-family: var(--sans);
+            transition: all .15s;
+        }
+
+            .opt:hover:not(:disabled) {
+                border-color: var(--green);
+                color: var(--green);
+                background: var(--green-l);
+            }
+
+            .opt.correct {
+                border-color: var(--green);
+                background: var(--green-l);
+                color: var(--green);
+            }
+
+            .opt.wrong {
+                border-color: var(--rust);
+                background: var(--rust-l);
+                color: var(--rust);
+            }
+
+        .qfb {
+            font-size: .82rem;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 2px;
+            display: none;
+            font-family: var(--mono);
+        }
+
+            .qfb.on {
+                display: block;
+            }
+
+            .qfb.ok {
+                background: var(--green-l);
+                color: var(--green);
+                border-left: 2px solid var(--green);
+            }
+
+            .qfb.nok {
+                background: var(--rust-l);
+                color: var(--rust);
+                border-left: 2px solid var(--rust);
+            }
+
+        .quiz-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: var(--green);
+            color: #fff;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: .85rem;
+            border: none;
+            border-radius: 2px;
+            padding: 10px 22px;
+            cursor: pointer;
+            transition: all .18s;
+        }
+
+            .btn:hover {
+                background: var(--green2);
+                transform: translateY(-1px);
+            }
+
+            .btn:disabled {
+                opacity: .3;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            .btn.ghost {
+                background: transparent;
+                color: var(--muted);
+                border: 1px solid var(--border);
+            }
+
+                .btn.ghost:hover {
+                    border-color: var(--muted);
+                    color: var(--ink);
+                    transform: none;
+                }
+
+        .score-n {
+            font-family: var(--display);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--green);
+            line-height: 1;
+        }
+
+        .score-msg {
+            font-family: var(--mono);
+            font-size: .75rem;
+            color: var(--muted);
+            margin-top: 8px;
+            letter-spacing: .05em;
+        }
+
+        /* ── EXO / ENDO CHIPS ────────────────────── */
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--mono);
+            font-size: .75rem;
+            letter-spacing: .07em;
+            padding: 4px 10px;
+            border-radius: 2px;
+        }
+
+            .chip.ex {
+                background: var(--rust-l);
+                color: var(--rust);
+                border: 1px solid var(--rust-b);
+            }
+
+            .chip.en {
+                background: var(--sky-l);
+                color: var(--sky);
+                border: 1px solid rgba(26,74,107,.25);
+            }
+
+        /* ── FOOTER ──────────────────────────────── */
+        .footer {
+            background: var(--green);
+            text-align: center;
+            padding: 36px 24px;
+            color: rgba(255,255,255,.35);
+            font-family: var(--mono);
+            font-size: .72rem;
+            letter-spacing: .08em;
+        }
+
+            .footer em {
+                color: rgba(255,255,255,.6);
+                font-style: normal;
+            }
+
+        #top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 40px;
+            height: 40px;
+            background: var(--green);
+            color: #fff;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-family: var(--display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            z-index: 200;
+            opacity: 0;
+            transition: all .2s;
+        }
+
+            #top.show {
+                opacity: 1;
+            }
+
+            #top:hover {
+                background: var(--green2);
+                transform: translateY(-2px);
+            }
+
+        strong {
+            color: var(--ink);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO ──────────────────────────────────── -->
+    <header class="hero">
+        <div class="hero-grid">
+            <div class="hero-left">
+                <div>
+                    <div class="hero-eyebrow">Química · 3º Ano EM · Revisão Completa</div>
+                    <h1>Propriedades<br>Coligativas<br><em>&amp; Termoquímica</em></h1>
+                    <div class="hero-divider"></div>
+                    <p class="hero-desc">Tudo que cai na prova — do fator de Van't Hoff à Lei de Hess, sem exagero e sem falta.</p>
+                </div>
+                <div class="hero-tags">
+                    <a href="#coligativas" class="hero-tag">Propriedades Coligativas</a>
+                    <a href="#termoquimica" class="hero-tag">Termoquímica</a>
+                    <a href="#formulas" class="hero-tag">Resumão</a>
+                    <a href="#quiz" class="hero-tag">Quiz</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-index">Índice</div>
+                <nav class="hero-nav">
+                    <a href="#coligativas" class="hn-item">
+                        <span class="hn-num">01</span>
+                        <span class="hn-label">Propriedades Coligativas</span>
+                    </a>
+                    <a href="#tonoscopia" class="hn-item">
+                        <span class="hn-num">02</span>
+                        <span class="hn-label">Tonoscopia · Pressão de Vapor</span>
+                    </a>
+                    <a href="#ebulio" class="hn-item">
+                        <span class="hn-num">03</span>
+                        <span class="hn-label">Ebulioscopia &amp; Crioscopia</span>
+                    </a>
+                    <a href="#vanthoff" class="hn-item">
+                        <span class="hn-num">04</span>
+                        <span class="hn-label">Fator de Van't Hoff</span>
+                    </a>
+                    <a href="#termoquimica" class="hn-item">
+                        <span class="hn-num">05</span>
+                        <span class="hn-label">Termoquímica · Entalpia</span>
+                    </a>
+                    <a href="#hess" class="hn-item">
+                        <span class="hn-num">06</span>
+                        <span class="hn-label">Lei de Hess</span>
+                    </a>
+                    <a href="#quiz" class="hn-item">
+                        <span class="hn-num">07</span>
+                        <span class="hn-label">Quiz Final</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- STICKY NAV ───────────────────────────── -->
+    <div class="snav" style="position:relative;">
+        <div class="snav-inner">
+            <a href="#coligativas" class="sn">Coligativas</a>
+            <a href="#tonoscopia" class="sn">Tonoscopia</a>
+            <a href="#ebulio" class="sn">Ebuli/Crio</a>
+            <a href="#vanthoff" class="sn">Van't Hoff</a>
+            <a href="#termoquimica" class="sn">Termoquímica</a>
+            <a href="#hess" class="sn">Lei de Hess</a>
+            <a href="#formulas" class="sn">Fórmulas</a>
+            <a href="#quiz" class="sn">Quiz</a>
+        </div>
+        <div class="prog" id="prog"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         01 · PROPRIEDADES COLIGATIVAS
+    ════════════════════════════════════════ -->
+    <div id="coligativas">
+        <div class="wrap">
+            <div class="sec">
+                <div class="sec-num">01</div>
+                <div class="sec-label">Propriedades Coligativas</div>
+                <h2 class="sec-title">O que são e<br><em>por que importam</em></h2>
+                <p class="sec-sub">Propriedades que dependem apenas da <strong>quantidade de partículas</strong> de soluto — não importa quem elas são.</p>
+
+                <div class="conceito">
+                    <div class="conceito-text">
+                        <div class="conceito-title">Definição Central</div>
+                        <p>Propriedades coligativas são aquelas que <strong>variam com o número de partículas</strong> de soluto dissolvido em um solvente, independentemente da natureza química dessas partículas. Quanto mais partículas, maior o efeito.</p>
+                        <div class="hl g" style="margin-top:14px;"><strong>Regra de ouro:</strong> o que importa é <em>quantas</em> partículas, não <em>quem</em> são elas. 1 mol de NaCl gera 2 mol de partículas; 1 mol de glicose gera 1 mol.</div>
+                    </div>
+                    <div class="conceito-aside">
+                        <div class="aside-label">As 4 Propriedades</div>
+                        <ul class="lst" style="margin-top:0;">
+                            <li style="border-bottom:1px solid var(--border);padding:7px 0 7px 20px;"><strong>Tonoscopia</strong> — ↓ pressão de vapor</li>
+                            <li style="border-bottom:1px solid var(--border);padding:7px 0 7px 20px;"><strong>Ebulioscopia</strong> — ↑ ponto de ebulição</li>
+                            <li style="border-bottom:1px solid var(--border);padding:7px 0 7px 20px;"><strong>Crioscopia</strong> — ↓ ponto de congelamento</li>
+                            <li style="padding:7px 0 7px 20px;"><strong>Osmoscopia</strong> — pressão osmótica</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="hl d"><strong>Atenção:</strong> a osmoscopia (π = MRT) raramente é cobrada com cálculo no EM. Foque em tonosocpia, ebulioscopia e crioscopia.</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         02 · TONOSCOPIA
+    ════════════════════════════════════════ -->
+    <div id="tonoscopia">
+        <div class="wrap">
+            <div class="sec">
+                <div class="sec-num">02</div>
+                <div class="sec-label">Tonoscopia</div>
+                <h2 class="sec-title">Abaixamento da<br><em>Pressão de Vapor</em></h2>
+                <p class="sec-sub">Ao dissolver um soluto <strong>não volátil</strong>, a pressão de vapor do solvente diminui.</p>
+
+                <div class="duo">
+                    <div class="block">
+                        <div class="block-title">Por que acontece?</div>
+                        <p>Partículas de soluto ocupam espaço na superfície do líquido, <strong>dificultando a evaporação</strong> das moléculas de solvente. Quanto mais partículas de soluto, menor a pressão de vapor.</p>
+                    </div>
+                    <div class="block">
+                        <div class="block-title">Condição para ocorrer</div>
+                        <ul class="lst" style="margin-top:0;">
+                            <li>Soluto deve ser <strong>não volátil</strong></li>
+                            <li>Soluto deve ser <strong>não eletrolítico</strong> <em>ou</em> considerar o fator i</li>
+                            <li>Solução deve ser <strong>diluída</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="formula-callout">
+                    <div class="fc-label">Lei de Raoult — Fórmula da Tonoscopia</div>
+                    <div class="fc-eq">
+                        ΔP = P<sub>0</sub> · X<sub>soluto</sub>
+                    </div>
+                    <div style="font-family:var(--mono);color:rgba(255,255,255,.5);font-size:.82rem;margin-bottom:14px;">
+                        onde &nbsp;&nbsp; X<sub>soluto</sub> =
+                        <span class="fr sm" style="color:rgba(255,255,255,.7);">
+                            <span class="n">n<sub>soluto</sub></span>
+                            <span class="d">n<sub>soluto</sub> + n<sub>solvente</sub></span>
+                        </span>
+                    </div>
+                    <div class="fc-vars">
+                        <div class="fc-var"><strong>ΔP</strong> abaixamento da pressão (atm ou mmHg)</div>
+                        <div class="fc-var"><strong>P<sub>0</sub></strong> pressão de vapor do solvente puro</div>
+                        <div class="fc-var"><strong>X<sub>soluto</sub></strong> fração molar do soluto</div>
+                    </div>
+                </div>
+
+                <div class="hl g"><strong>Na prova:</strong> às vezes pedem apenas comparar qual solução tem maior/menor pressão de vapor. A de <em>maior número de partículas</em> sempre tem menor pressão de vapor.</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         03 · EBULIOSCOPIA & CRIOSCOPIA
+    ════════════════════════════════════════ -->
+    <div id="ebulio">
+        <div class="wrap">
+            <div class="sec">
+                <div class="sec-num">03</div>
+                <div class="sec-label">Ebulioscopia &amp; Crioscopia</div>
+                <h2 class="sec-title">Os cálculos que<br><em>mais caem</em></h2>
+                <p class="sec-sub">Elevação do ponto de ebulição e abaixamento do ponto de congelamento — com a mesma lógica de cálculo.</p>
+
+                <div style="display:flex;gap:0;border:1px solid var(--border);border-radius:2px;overflow:hidden;margin-bottom:28px;">
+                    <button class="tab-btn on" onclick="switchTab('t-ebul','tab-ebul', this)">Ebulioscopia</button>
+                    <button class="tab-btn" onclick="switchTab('t-crio','tab-crio', this)">Crioscopia</button>
+                </div>
+
+                <div id="t-ebul" class="tab-content on">
+                    <div class="duo">
+                        <div>
+                            <p style="font-size:.9rem;color:var(--ink2);margin-bottom:14px;">Ao dissolver um soluto não volátil, o ponto de ebulição da solução <strong>aumenta</strong> em relação ao do solvente puro. Mais partículas = maior elevação.</p>
+                            <div class="hl g"><strong>Exemplo prático:</strong> água pura ferve a 100 °C. Com sal dissolvido, ferve acima de 100 °C. O macarrão cozinha mais rápido? Na prática a quantidade de sal é pequena demais para diferença relevante — mas o princípio está correto.</div>
+                        </div>
+                        <div class="formula-green">
+                            <div class="fc-label">Ebulioscopia</div>
+                            <div class="fc-eq">ΔT<sub>e</sub> = K<sub>e</sub> · m · i</div>
+                            <div style="margin-top:12px;">
+                                <div style="font-family:var(--mono);font-size:.8rem;color:rgba(255,255,255,.55);margin-bottom:4px;">
+                                    onde &nbsp; m =
+                                    <span class="fr sm" style="color:rgba(255,255,255,.7);">
+                                        <span class="n">n<sub>soluto</sub></span>
+                                        <span class="d">kg<sub>solvente</sub></span>
+                                    </span>
+                                </div>
+                                <div style="font-family:var(--mono);font-size:.78rem;color:rgba(255,255,255,.4);">K<sub>e</sub> da água = 0,52 °C·kg/mol</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="t-crio" class="tab-content">
+                    <div class="duo">
+                        <div>
+                            <p style="font-size:.9rem;color:var(--ink2);margin-bottom:14px;">O ponto de congelamento da solução <strong>diminui</strong> em relação ao do solvente puro. Usado em anticongelantes de radiadores e sal nas estradas nevadas.</p>
+                            <div class="hl r"><strong>Exemplo prático:</strong> anticongelante no radiador de carro — glicol abaixa o ponto de congelamento da água, impedindo que o motor congele em dias frios.</div>
+                        </div>
+                        <div class="formula-rust">
+                            <div class="fc-label">Crioscopia</div>
+                            <div class="fc-eq">ΔT<sub>f</sub> = K<sub>f</sub> · m · i</div>
+                            <div style="margin-top:12px;">
+                                <div style="font-family:var(--mono);font-size:.8rem;color:rgba(255,255,255,.55);margin-bottom:4px;">
+                                    onde &nbsp; m =
+                                    <span class="fr sm" style="color:rgba(255,255,255,.7);">
+                                        <span class="n">n<sub>soluto</sub></span>
+                                        <span class="d">kg<sub>solvente</sub></span>
+                                    </span>
+                                </div>
+                                <div style="font-family:var(--mono);font-size:.78rem;color:rgba(255,255,255,.4);">K<sub>f</sub> da água = 1,86 °C·kg/mol</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAGRAMA PONTO DE FUSÃO E EBULIÇÃO -->
+                <div class="diag-wrap">
+                    <div class="diag-label">Diagrama — Efeito do Soluto nos Pontos de Fusão e Ebulição (água)</div>
+                    <svg viewBox="0 0 700 130" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto;overflow:visible;">
+                        <!-- Linha base -->
+                        <line x1="60" y1="80" x2="640" y2="80" stroke="#cfc3ad" stroke-width="1.5" />
+                        <!-- Eixo Y -->
+                        <line x1="60" y1="20" x2="60" y2="110" stroke="#cfc3ad" stroke-width="1" />
+                        <text x="52" y="24" fill="#8a7860" font-size="9" font-family="'DM Mono'" text-anchor="end">°C</text>
+
+                        <!-- Água pura -->
+                        <!-- Ponto de fusão puro: 0°C -->
+                        <line x1="200" y1="60" x2="200" y2="100" stroke="#1a4a6b" stroke-width="2" />
+                        <circle cx="200" cy="80" r="4" fill="#1a4a6b" />
+                        <text x="200" y="50" fill="#1a4a6b" font-size="10" font-family="'DM Mono'" text-anchor="middle">0 °C</text>
+                        <text x="200" y="117" fill="#8a7860" font-size="9" font-family="'DM Mono'" text-anchor="middle">fusão pura</text>
+
+                        <!-- Ponto de ebulição puro: 100°C -->
+                        <line x1="440" y1="60" x2="440" y2="100" stroke="#7a2000" stroke-width="2" />
+                        <circle cx="440" cy="80" r="4" fill="#7a2000" />
+                        <text x="440" y="50" fill="#7a2000" font-size="10" font-family="'DM Mono'" text-anchor="middle">100 °C</text>
+                        <text x="440" y="117" fill="#8a7860" font-size="9" font-family="'DM Mono'" text-anchor="middle">ebulição pura</text>
+
+                        <!-- Solução: fusão menor -->
+                        <line x1="155" y1="60" x2="155" y2="100" stroke="#1a4a6b" stroke-width="2" stroke-dasharray="5,3" />
+                        <circle cx="155" cy="80" r="4" fill="#1a4a6b" opacity=".4" />
+                        <text x="155" y="50" fill="#1a4a6b" font-size="9" font-family="'DM Mono'" text-anchor="middle" opacity=".6">–ΔTf</text>
+
+                        <!-- Seta crioscopia -->
+                        <line x1="200" y1="35" x2="160" y2="35" stroke="#1a4a6b" stroke-width="1.5" marker-end="url(#arr-blue)" />
+                        <defs>
+                            <marker id="arr-blue" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                <polygon points="0 0, 6 3, 0 6" fill="#1a4a6b" />
+                            </marker>
+                            <marker id="arr-rust" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                <polygon points="0 0, 6 3, 0 6" fill="#7a2000" />
+                            </marker>
+                        </defs>
+                        <text x="178" y="30" fill="#1a4a6b" font-size="8" font-family="'DM Mono'" text-anchor="middle">ΔTf</text>
+
+                        <!-- Solução: ebulição maior -->
+                        <line x1="490" y1="60" x2="490" y2="100" stroke="#7a2000" stroke-width="2" stroke-dasharray="5,3" />
+                        <circle cx="490" cy="80" r="4" fill="#7a2000" opacity=".4" />
+                        <text x="490" y="50" fill="#7a2000" font-size="9" font-family="'DM Mono'" text-anchor="middle" opacity=".6">+ΔTe</text>
+
+                        <!-- Seta ebulioscopia -->
+                        <line x1="440" y1="35" x2="484" y2="35" stroke="#7a2000" stroke-width="1.5" marker-end="url(#arr-rust)" />
+                        <text x="462" y="30" fill="#7a2000" font-size="8" font-family="'DM Mono'" text-anchor="middle">ΔTe</text>
+
+                        <!-- Labels laterais -->
+                        <text x="95" y="78" fill="#8a7860" font-size="9" font-family="'DM Sans'" text-anchor="middle">solvente</text>
+                        <text x="95" y="90" fill="#8a7860" font-size="9" font-family="'DM Sans'" text-anchor="middle">puro</text>
+                        <text x="600" y="78" fill="#8a7860" font-size="9" font-family="'DM Sans'" text-anchor="middle">solução</text>
+                        <text x="600" y="90" fill="#8a7860" font-size="9" font-family="'DM Sans'" text-anchor="middle">↑ partículas</text>
+                    </svg>
+                </div>
+
+                <div class="acc" id="ac1">
+                    <button class="acc-btn" onclick="tog('ac1')">
+                        <span>Como calcular a molalidade (m)</span><span class="ch">▼</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p>A molalidade indica <strong>quantos moles de soluto existem por kg de solvente</strong> — diferente da molaridade, que usa o volume da solução.</p>
+                            <div style="margin:14px 0;text-align:center;">
+                                <div style="display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:1.1rem;color:var(--green);">
+                                    m &nbsp;=&nbsp;
+                                    <span class="fr lg">
+                                        <span class="n">n<sub>soluto</sub> &nbsp;(mol)</span>
+                                        <span class="d">massa<sub>solvente</sub> &nbsp;(kg)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="hl d"><strong>Exemplo:</strong> 0,5 mol de glicose em 250 g de água. m = 0,5 / 0,250 = <strong>2 mol/kg</strong>. Lembre: converter gramas de solvente para quilogramas!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc" id="ac2">
+                    <button class="acc-btn" onclick="tog('ac2')">
+                        <span>Exemplo resolvido passo a passo</span><span class="ch">▼</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p style="margin-bottom:12px;"><strong>Enunciado:</strong> Calcule o ponto de ebulição de uma solução com 0,4 mol de NaCl (α = 100%, i = 2) em 500 g de água. K<sub>e</sub> = 0,52 °C·kg/mol.</p>
+                            <ul class="lst" style="margin-bottom:14px;">
+                                <li><strong>Passo 1 — molalidade:</strong> m = 0,4 / 0,500 = 0,8 mol/kg</li>
+                                <li><strong>Passo 2 — fator i:</strong> NaCl → Na<sup>+</sup> + Cl<sup>–</sup>, ionização total → i = 2</li>
+                                <li><strong>Passo 3 — ΔTe:</strong> ΔTe = 0,52 × 0,8 × 2 = <strong>0,832 °C</strong></li>
+                                <li><strong>Passo 4 — ponto final:</strong> 100 + 0,832 = <strong>100,832 °C</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         04 · FATOR DE VAN'T HOFF
+    ════════════════════════════════════════ -->
+    <div id="vanthoff">
+        <div class="wrap">
+            <div class="sec">
+                <div class="sec-num">04</div>
+                <div class="sec-label">Fator de Van't Hoff</div>
+                <h2 class="sec-title">O fator <em>i</em><br>que muda tudo</h2>
+                <p class="sec-sub">Eletrólitos se ionizam e geram mais partículas — o fator i corrige isso nos cálculos.</p>
+
+                <div class="formula-callout">
+                    <div class="fc-label">Fórmula do Fator i</div>
+                    <div class="fc-eq">i = 1 + α · (n − 1)</div>
+                    <div class="fc-vars">
+                        <div class="fc-var"><strong>i</strong> fator de Van't Hoff (nº de partículas em relação ao esperado)</div>
+                        <div class="fc-var"><strong>α</strong> grau de ionização/dissociação (0 a 1)</div>
+                        <div class="fc-var"><strong>n</strong> número de íons que a fórmula produz</div>
+                    </div>
+                </div>
+
+                <div class="trio">
+                    <div class="block">
+                        <div class="block-title">Não eletrólito</div>
+                        <p>Não ioniza → α = 0<br>i = 1 + 0 · (n−1) = <strong>1</strong></p>
+                        <div class="hl n" style="margin-top:10px;font-size:.82rem;">Ex: glicose, sacarose, ureia. 1 mol gera 1 mol de partículas.</div>
+                    </div>
+                    <div class="block">
+                        <div class="block-title">Eletrólito forte</div>
+                        <p>Ionização total → α = 1<br>i = 1 + 1·(n−1) = <strong>n</strong></p>
+                        <div class="hl g" style="margin-top:10px;font-size:.82rem;">Ex: NaCl → n=2, i=2. CaCl<sub>2</sub> → n=3, i=3.</div>
+                    </div>
+                    <div class="block">
+                        <div class="block-title">Eletrólito fraco</div>
+                        <p>Ionização parcial → 0 &lt; α &lt; 1<br>i = 1 + α·(n−1)</p>
+                        <div class="hl d" style="margin-top:10px;font-size:.82rem;">Ex: CH<sub>3</sub>COOH, α = 0,02, n = 2 → i = 1,02</div>
+                    </div>
+                </div>
+
+                <div class="block" style="border:1px solid var(--border);">
+                    <div class="block-title">Tabela rápida — valores de i mais cobrados</div>
+                    <table class="tbl">
+                        <tr><th>Substância</th><th>Tipo</th><th>n (íons)</th><th>α</th><th>i</th></tr>
+                        <tr><td>Glicose / Sacarose / Ureia</td><td>Não eletrólito</td><td>—</td><td>0</td><td><strong>1</strong></td></tr>
+                        <tr><td>NaCl / KBr / HCl</td><td>Eletrólito forte (2 íons)</td><td>2</td><td>1</td><td><strong>2</strong></td></tr>
+                        <tr><td>CaCl<sub>2</sub> / K<sub>2</sub>SO<sub>4</sub></td><td>Eletrólito forte (3 íons)</td><td>3</td><td>1</td><td><strong>3</strong></td></tr>
+                        <tr><td>AlCl<sub>3</sub></td><td>Eletrólito forte (4 íons)</td><td>4</td><td>1</td><td><strong>4</strong></td></tr>
+                    </table>
+                </div>
+
+                <div class="hl d"><strong>Comparando soluções equimolares:</strong> a que tiver maior fator i tem maior ΔT (mais partículas). NaCl (i=2) &gt; glicose (i=1) no mesmo ponto de ebulição.</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         05 · TERMOQUÍMICA
+    ════════════════════════════════════════ -->
+    <div id="termoquimica">
+        <div class="wrap">
+            <div class="sec">
+                <div class="sec-num">05</div>
+                <div class="sec-label">Termoquímica</div>
+                <h2 class="sec-title">Calor nas<br><em>reações químicas</em></h2>
+                <p class="sec-sub">Toda reação química troca energia com o ambiente — a termoquímica estuda esse fluxo.</p>
+
+                <div class="conceito">
+                    <div class="conceito-text">
+                        <div class="conceito-title">Sistema e Vizinhança</div>
+                        <p><strong>Sistema</strong> é a reação em si (os reagentes e produtos). <strong>Vizinhança</strong> é tudo ao redor. A energia flui entre eles na forma de <strong>calor (Q)</strong>.</p>
+                    </div>
+                    <div class="conceito-aside">
+                        <div class="aside-label">Grandeza central</div>
+                        <div style="font-family:var(--mono);font-size:1.6rem;color:var(--ink);margin-bottom:5px;">ΔH</div>
+                        <div style="font-size:.82rem;color:var(--muted);">Variação de Entalpia<br>(calor à pressão constante)</div>
+                    </div>
+                </div>
+
+                <!-- EXOTÉRMICA vs ENDOTÉRMICA -->
+                <div class="duo" style="margin-top:8px;">
+                    <div style="background:var(--rust);padding:24px;border-radius:2px;">
+                        <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px;">Exotérmica</div>
+                        <div style="font-family:var(--mono);font-size:1.8rem;color:#ffd4a8;margin-bottom:10px;">ΔH &lt; 0</div>
+                        <ul class="lst" style="margin:0;">
+                            <li style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Libera calor para a vizinhança</li>
+                            <li style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Produtos têm menor entalpia</li>
+                            <li style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Sistema esfria ao final</li>
+                            <li style="color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Ex: combustão, neutralização</li>
+                        </ul>
+                    </div>
+                    <div style="background:var(--sky);padding:24px;border-radius:2px;">
+                        <div style="font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px;">Endotérmica</div>
+                        <div style="font-family:var(--mono);font-size:1.8rem;color:#a5d8ff;margin-bottom:10px;">ΔH &gt; 0</div>
+                        <ul class="lst" style="margin:0;">
+                            <li style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Absorve calor da vizinhança</li>
+                            <li style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Produtos têm maior entalpia</li>
+                            <li style="border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Sistema aquece a vizinhança</li>
+                            <li style="color:rgba(255,255,255,.75);padding:6px 0 6px 20px;">Ex: fotossíntese, eletrólise</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- DIAGRAMA ENTALPIA -->
+                <div class="diag-wrap" style="margin-top:20px;">
+                    <div class="diag-label">Diagrama de Entalpia — Exotérmica vs Endotérmica</div>
+                    <svg viewBox="0 0 680 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto;">
+                        <!-- EXOTÉRMICA (esquerda) -->
+                        <text x="160" y="18" fill="#7a2000" font-family="'DM Mono'" font-size="10" text-anchor="middle" font-weight="500">EXOTÉRMICA</text>
+                        <!-- Reagentes nível -->
+                        <line x1="60" y1="60" x2="160" y2="60" stroke="#7a2000" stroke-width="2" />
+                        <text x="40" y="64" fill="#7a2000" font-family="'DM Mono'" font-size="9" text-anchor="middle">H(R)</text>
+                        <!-- Produtos nível (mais baixo) -->
+                        <line x1="165" y1="140" x2="265" y2="140" stroke="#7a2000" stroke-width="2" />
+                        <text x="285" y="144" fill="#7a2000" font-family="'DM Mono'" font-size="9">H(P)</text>
+                        <!-- Seta -->
+                        <path d="M 162,62 Q 200,80 164,138" stroke="#7a2000" stroke-width="1.5" stroke-dasharray="5,3" fill="none" />
+                        <!-- ΔH negativo -->
+                        <line x1="158" y1="62" x2="158" y2="138" stroke="#cfc3ad" stroke-width="1" stroke-dasharray="3,2" />
+                        <text x="146" y="100" fill="#7a2000" font-family="'DM Mono'" font-size="10" text-anchor="middle">ΔH</text>
+                        <text x="146" y="113" fill="#7a2000" font-family="'DM Mono'" font-size="10" text-anchor="middle">&lt; 0</text>
+                        <!-- Seta ΔH -->
+                        <line x1="138" y1="62" x2="138" y2="138" stroke="#7a2000" stroke-width="1.5" />
+                        <polygon points="138,142 133,130 143,130" fill="#7a2000" />
+                        <!-- Eixo -->
+                        <line x1="55" y1="30" x2="55" y2="170" stroke="#cfc3ad" stroke-width="1" />
+                        <text x="50" y="27" fill="#8a7860" font-family="'DM Mono'" font-size="8">H</text>
+                        <text x="160" y="176" fill="#8a7860" font-family="'DM Mono'" font-size="8" text-anchor="middle">progresso da reação →</text>
+
+                        <!-- DIVISOR -->
+                        <line x1="340" y1="20" x2="340" y2="185" stroke="#cfc3ad" stroke-width="1" stroke-dasharray="6,4" />
+
+                        <!-- ENDOTÉRMICA (direita) -->
+                        <text x="520" y="18" fill="#1a4a6b" font-family="'DM Mono'" font-size="10" text-anchor="middle" font-weight="500">ENDOTÉRMICA</text>
+                        <!-- Reagentes nível (mais baixo) -->
+                        <line x1="370" y1="140" x2="470" y2="140" stroke="#1a4a6b" stroke-width="2" />
+                        <text x="352" y="144" fill="#1a4a6b" font-family="'DM Mono'" font-size="9">H(R)</text>
+                        <!-- Produtos nível (mais alto) -->
+                        <line x1="475" y1="60" x2="575" y2="60" stroke="#1a4a6b" stroke-width="2" />
+                        <text x="588" y="64" fill="#1a4a6b" font-family="'DM Mono'" font-size="9">H(P)</text>
+                        <!-- Seta -->
+                        <path d="M 472,138 Q 510,110 474,64" stroke="#1a4a6b" stroke-width="1.5" stroke-dasharray="5,3" fill="none" />
+                        <!-- ΔH positivo -->
+                        <line x1="460" y1="62" x2="460" y2="138" stroke="#cfc3ad" stroke-width="1" stroke-dasharray="3,2" />
+                        <text x="448" y="100" fill="#1a4a6b" font-family="'DM Mono'" font-size="10" text-anchor="middle">ΔH</text>
+                        <text x="448" y="113" fill="#1a4a6b" font-family="'DM Mono'" font-size="10" text-anchor="middle">&gt; 0</text>
+                        <!-- Seta ΔH (pra cima) -->
+                        <line x1="437" y1="138" x2="437" y2="64" stroke="#1a4a6b" stroke-width="1.5" />
+                        <polygon points="437,60 432,72 442,72" fill="#1a4a6b" />
+                        <!-- Eixo -->
+                        <line x1="364" y1="30" x2="364" y2="170" stroke="#cfc3ad" stroke-width="1" />
+                        <text x="358" y="27" fill="#8a7860" font-family="'DM Mono'" font-size="8">H</text>
+                        <text x="520" y="176" fill="#8a7860" font-family="'DM Mono'" font-size="8" text-anchor="middle">progresso da reação →</text>
+                    </svg>
+                </div>
+
+                <!-- REGRAS DAS EQUAÇÕES TERMOQUÍMICAS -->
+                <h3 style="font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--ink);margin:32px 0 14px;">Regras das Equações Termoquímicas</h3>
+
+                <div class="acc" id="ac-r1">
+                    <button class="acc-btn" onclick="tog('ac-r1')">
+                        <span>Regra 1 — Multiplicar / Dividir a equação</span><span class="ch">▼</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p>Se multiplicarmos todos os coeficientes por um fator k, o ΔH também é multiplicado por k.</p>
+                            <div class="hl g"><strong>Exemplo:</strong> H<sub>2</sub> + ½O<sub>2</sub> → H<sub>2</sub>O &nbsp; ΔH = −286 kJ<br>Multiplicando por 2: 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O &nbsp; ΔH = −572 kJ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc" id="ac-r2">
+                    <button class="acc-btn" onclick="tog('ac-r2')">
+                        <span>Regra 2 — Inverter a equação</span><span class="ch">▼</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p>Ao inverter o sentido da reação (reagentes ↔ produtos), o sinal de ΔH se inverte.</p>
+                            <div class="hl r"><strong>Exemplo:</strong> H<sub>2</sub>O → H<sub>2</sub> + ½O<sub>2</sub> &nbsp; ΔH = <strong>+286 kJ</strong> (endotérmica agora)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc" id="ac-r3">
+                    <button class="acc-btn" onclick="tog('ac-r3')">
+                        <span>Entalpia de Formação Padrão (ΔH°f)</span><span class="ch">▼</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <p style="margin-bottom:12px;">Entalpia de formação de 1 mol de uma substância a partir de seus elementos no <strong>estado padrão</strong>. Por definição, ΔH°f de elementos puros = 0.</p>
+                            <div style="margin:14px 0;text-align:center;">
+                                <div style="display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:1.05rem;color:var(--green);">
+                                    ΔH°<sub>rxn</sub> = Σ ΔH°f(produtos) − Σ ΔH°f(reagentes)
+                                </div>
+                            </div>
+                            <div class="hl d"><strong>Exemplo:</strong> ΔH°f(H<sub>2</sub>O(l)) = −286 kJ/mol. Isso significa que formar 1 mol de H<sub>2</sub>O líquida a partir de H<sub>2</sub>(g) e O<sub>2</sub>(g) libera 286 kJ.</div>
+                            <div class="hl n" style="margin-top:8px;"><strong>Sempre lembrar:</strong> ΔH°f de H<sub>2</sub>(g), O<sub>2</sub>(g), C(grafite), etc. = <strong>zero</strong>, pois já são elementos na forma padrão.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CALORIMETRIA -->
+                <h3 style="font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--ink);margin:32px 0 14px;">Calorimetria — Q = m · c · ΔT</h3>
+
+                <div class="formula-callout">
+                    <div class="fc-label">Equação de Calorimetria</div>
+                    <div class="fc-eq">Q = m · c · ΔT</div>
+                    <div class="fc-vars">
+                        <div class="fc-var"><strong>Q</strong> calor trocado (J ou cal)</div>
+                        <div class="fc-var"><strong>m</strong> massa (g)</div>
+                        <div class="fc-var"><strong>c</strong> calor específico (J/g·°C)</div>
+                        <div class="fc-var"><strong>ΔT</strong> variação de temperatura (T<sub>f</sub> − T<sub>i</sub>)</div>
+                    </div>
+                </div>
+
+                <div class="block" style="border:1px solid var(--border);">
+                    <div class="block-title">Calores específicos mais cobrados</div>
+                    <table class="tbl">
+                        <tr><th>Substância</th><th>c (cal/g·°C)</th><th>c (J/g·°C)</th></tr>
+                        <tr><td>Água (l)</td><td>1,00</td><td>4,18</td></tr>
+                        <tr><td>Água (s) — gelo</td><td>0,50</td><td>2,09</td></tr>
+                        <tr><td>Alumínio</td><td>0,22</td><td>0,90</td></tr>
+                        <tr><td>Ferro</td><td>0,11</td><td>0,46</td></tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         06 · LEI DE HESS
+    ════════════════════════════════════════ -->
+    <div id="hess">
+        <div class="wrap">
+            <div class="sec">
+                <div class="sec-num">06</div>
+                <div class="sec-label">Lei de Hess</div>
+                <h2 class="sec-title">O caminho não<br><em>importa — só o ΔH</em></h2>
+                <p class="sec-sub">A variação de entalpia de uma reação é a mesma, independente do caminho percorrido.</p>
+
+                <div class="conceito">
+                    <div class="conceito-text">
+                        <div class="conceito-title">Enunciado</div>
+                        <p>"A variação de entalpia total de uma reação é igual à <strong>soma das variações de entalpia</strong> das etapas intermediárias, independentemente do mecanismo."</p>
+                        <div class="hl g" style="margin-top:14px;"><strong>Na prática:</strong> você combina equações termoquímicas (somando, invertendo, multiplicando) até obter a equação desejada. O ΔH da desejada = soma dos ΔH das etapas.</div>
+                    </div>
+                    <div class="conceito-aside">
+                        <div class="aside-label">Princípio</div>
+                        <div style="font-family:var(--mono);font-size:.92rem;color:var(--ink2);line-height:1.6;">ΔH<sub>total</sub> =<br>ΔH<sub>1</sub> + ΔH<sub>2</sub> + ···</div>
+                    </div>
+                </div>
+
+                <h3 style="font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--ink);margin:24px 0 12px;">Exemplo resolvido — método de combinar equações</h3>
+
+                <div style="background:var(--faint);border:1px solid var(--border);border-radius:2px;overflow:hidden;margin-bottom:14px;">
+                    <div style="padding:14px 18px;background:var(--cream);border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;">
+                        Desejada: C(grafite) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) &nbsp; ΔH = ?
+                    </div>
+                    <div class="hess-step">
+                        <div class="hess-num">1</div>
+                        <div class="hess-eq">C + ½O<sub>2</sub> → CO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (usar direta)</div>
+                        <div class="hess-dh ex">−110 kJ</div>
+                    </div>
+                    <div class="hess-step">
+                        <div class="hess-num">2</div>
+                        <div class="hess-eq">CO + ½O<sub>2</sub> → CO<sub>2</sub> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (usar direta)</div>
+                        <div class="hess-dh ex">−283 kJ</div>
+                    </div>
+                    <div class="hess-total">
+                        <div class="hess-num" style="color:rgba(255,255,255,.3);">Σ</div>
+                        <div class="hess-eq">C + O<sub>2</sub> → CO<sub>2</sub></div>
+                        <div class="hess-dh">−393 kJ</div>
+                    </div>
+                </div>
+
+                <div class="acc" id="ac-h1">
+                    <button class="acc-btn" onclick="tog('ac-h1')">
+                        <span>Estratégia para resolver Lei de Hess na prova</span><span class="ch">▼</span>
+                    </button>
+                    <div class="acc-body">
+                        <div class="acc-content">
+                            <ul class="lst" style="margin-bottom:0;">
+                                <li><strong>Passo 1:</strong> Identifique a equação "desejada" (o que a questão quer).</li>
+                                <li><strong>Passo 2:</strong> Veja quais substâncias precisam aparecer nos reagentes ou produtos da desejada.</li>
+                                <li><strong>Passo 3:</strong> Para cada equação dada, decida se usa direta (mantém ΔH) ou invertida (inverte sinal).</li>
+                                <li><strong>Passo 4:</strong> Multiplique ou divida equações se necessário (afeta ΔH proporcionalmente).</li>
+                                <li><strong>Passo 5:</strong> Some tudo — substâncias que aparecem em ambos os lados se cancelam. ΔH total = soma dos ΔH ajustados.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════
+         CHEAT SHEET
+    ════════════════════════════════════════ -->
+    <div id="formulas">
+        <div class="wrap">
+            <div class="sec" style="padding-bottom:0;">
+                <div class="sec-label">Resumão</div>
+                <h2 class="sec-title">Todas as fórmulas<br><em>em um lugar</em></h2>
+                <p class="sec-sub">Consulte antes de dormir — isso vai na memória de trabalho.</p>
+            </div>
+        </div>
+
+        <div class="cheatsheet">
+            <div class="wrap">
+                <div class="cs-title">Fórmulas</div>
+                <div class="cs-sub">// referência rápida · todas as matérias</div>
+                <div class="cs-grid">
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Tonoscopia</div>
+                        <div class="cs-cell-f">ΔP = P<sub>0</sub> · X<sub>sol</sub></div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Fração Molar</div>
+                        <div class="cs-cell-f">
+                            X<sub>sol</sub> =
+                            <span class="fr" style="color:var(--gold);font-size:.85em;">
+                                <span class="n">n<sub>sol</sub></span>
+                                <span class="d">n<sub>sol</sub>+n<sub>sv</sub></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Molalidade</div>
+                        <div class="cs-cell-f">
+                            m =
+                            <span class="fr" style="color:var(--gold);font-size:.85em;">
+                                <span class="n">n<sub>soluto</sub></span>
+                                <span class="d">kg<sub>solvente</sub></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Ebulioscopia</div>
+                        <div class="cs-cell-f">ΔT<sub>e</sub> = K<sub>e</sub>·m·i</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Crioscopia</div>
+                        <div class="cs-cell-f">ΔT<sub>f</sub> = K<sub>f</sub>·m·i</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Van't Hoff</div>
+                        <div class="cs-cell-f">i = 1+α(n−1)</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Entalpia (def.)</div>
+                        <div class="cs-cell-f">ΔH = H<sub>P</sub> − H<sub>R</sub></div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">ΔHf° padrão</div>
+                        <div class="cs-cell-f">ΔH = ΣΔHf(P)−ΣΔHf(R)</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Lei de Hess</div>
+                        <div class="cs-cell-f">ΔH = ΔH<sub>1</sub>+ΔH<sub>2</sub>+···</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">Calorimetria</div>
+                        <div class="cs-cell-f">Q = m·c·ΔT</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">K<sub>e</sub> da água</div>
+                        <div class="cs-cell-f">0,52 °C·kg/mol</div>
+                    </div>
+                    <div class="cs-cell">
+                        <div class="cs-cell-label">K<sub>f</sub> da água</div>
+                        <div class="cs-cell-f">1,86 °C·kg/mol</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKLIST + QUIZ ──────────────────────── -->
+    <div class="wrap">
+        <div class="sec">
+            <div class="sec-label">Checklist</div>
+            <h2 class="sec-title" style="margin-bottom:28px;">Você está<br><em>pronta?</em></h2>
+
+            <div class="duo">
+                <div class="cl-section">
+                    <div class="cl-head">Propriedades Coligativas</div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei o conceito: depende do número de partículas, não da natureza</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei a fórmula da tonoscopia (ΔP = P₀ · X<sub>soluto</sub>)</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei calcular molalidade convertendo g para kg</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei usar ΔT = K · m · i para ebulioscopia e crioscopia</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei calcular o fator i para eletrólitos fortes e fracos</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Consigo comparar qual solução tem maior ponto de ebulição</span></div>
+                </div>
+                <div class="cl-section">
+                    <div class="cl-head">Termoquímica</div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei identificar exo (ΔH &lt; 0) e endotérmica (ΔH &gt; 0)</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei as regras: multiplicar afeta ΔH; inverter muda o sinal</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei aplicar a Lei de Hess combinando equações</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei usar ΔH = ΣΔHf(produtos) − ΣΔHf(reagentes)</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei que ΔHf° de elementos no estado padrão = zero</span></div>
+                    <div class="cli" onclick="chk(this)"><span class="cb"></span><span class="cl">Sei calcular Q = m · c · ΔT</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ ─────────────────────────────────── -->
+    <div id="quiz">
+        <div class="wrap">
+            <div class="sec" style="padding-bottom:90px;">
+                <div class="quiz-shell">
+                    <div class="quiz-head">Quiz Final</div>
+                    <div class="quiz-sub" id="qs">10 questões · coligativas e termoquímica · estilo vestibular</div>
+
+                    <div class="qblock on" data-q="1">
+                        <div class="qnum">01 / 10</div>
+                        <div class="qtext">Qual fator de Van't Hoff (i) corresponde ao CaCl<sub>2</sub> com ionização total?</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) i = 1</button>
+                            <button class="opt" onclick="ans(this,false)">B) i = 2</button>
+                            <button class="opt" onclick="ans(this,true)">C) i = 3</button>
+                            <button class="opt" onclick="ans(this,false)">D) i = 4</button>
+                        </div>
+                        <div class="qfb">CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2Cl<sup>–</sup>: n = 3 íons. Com α = 1 (ionização total): i = 1 + 1·(3−1) = 3.</div>
+                    </div>
+
+                    <div class="qblock" data-q="2">
+                        <div class="qnum">02 / 10</div>
+                        <div class="qtext">Uma solução tem 0,5 mol de NaCl em 500 g de água. Calcule ΔT<sub>e</sub>. (K<sub>e</sub> = 0,52; NaCl ionização total)</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) 0,26 °C</button>
+                            <button class="opt" onclick="ans(this,false)">B) 0,52 °C</button>
+                            <button class="opt" onclick="ans(this,true)">C) 1,04 °C</button>
+                            <button class="opt" onclick="ans(this,false)">D) 2,08 °C</button>
+                        </div>
+                        <div class="qfb">m = 0,5 / 0,500 = 1 mol/kg. i = 2 (NaCl). ΔT<sub>e</sub> = 0,52 × 1 × 2 = 1,04 °C.</div>
+                    </div>
+
+                    <div class="qblock" data-q="3">
+                        <div class="qnum">03 / 10</div>
+                        <div class="qtext">Comparando soluções com mesma molalidade: qual tem maior ponto de ebulição? &nbsp;(I) Glicose &nbsp; (II) NaCl &nbsp; (III) CaCl<sub>2</sub></div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) Glicose — menor tamanho molecular</button>
+                            <button class="opt" onclick="ans(this,false)">B) NaCl — dois íons</button>
+                            <button class="opt" onclick="ans(this,true)">C) CaCl<sub>2</sub> — maior número de partículas (i = 3)</button>
+                            <button class="opt" onclick="ans(this,false)">D) Todas têm o mesmo ΔT</button>
+                        </div>
+                        <div class="qfb">ΔT ∝ i. Glicose (i=1) &lt; NaCl (i=2) &lt; CaCl<sub>2</sub> (i=3). Mais partículas = maior elevação do ponto de ebulição.</div>
+                    </div>
+
+                    <div class="qblock" data-q="4">
+                        <div class="qnum">04 / 10</div>
+                        <div class="qtext">O anticongelante age no radiador do carro por qual propriedade coligativa?</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) Tonoscopia</button>
+                            <button class="opt" onclick="ans(this,false)">B) Ebulioscopia</button>
+                            <button class="opt" onclick="ans(this,true)">C) Crioscopia</button>
+                            <button class="opt" onclick="ans(this,false)">D) Osmoscopia</button>
+                        </div>
+                        <div class="qfb">Crioscopia: abaixamento do ponto de congelamento. O anticongelante (ex: glicol) reduz o ponto de congelamento da água, evitando que o motor congele no inverno.</div>
+                    </div>
+
+                    <div class="qblock" data-q="5">
+                        <div class="qnum">05 / 10</div>
+                        <div class="qtext">Uma reação tem ΔH = −450 kJ. Se a equação for multiplicada por ½, o novo ΔH é:</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) −900 kJ</button>
+                            <button class="opt" onclick="ans(this,true)">B) −225 kJ</button>
+                            <button class="opt" onclick="ans(this,false)">C) +450 kJ</button>
+                            <button class="opt" onclick="ans(this,false)">D) +225 kJ</button>
+                        </div>
+                        <div class="qfb">Multiplicar a equação por ½ → ΔH × ½ = −450 × ½ = −225 kJ. O sinal não muda porque não invertemos, apenas reduzimos a escala.</div>
+                    </div>
+
+                    <div class="qblock" data-q="6">
+                        <div class="qnum">06 / 10</div>
+                        <div class="qtext">Dados: (I) C + O<sub>2</sub> → CO<sub>2</sub> &nbsp; ΔH = −394 kJ &nbsp;|&nbsp; (II) CO + ½O<sub>2</sub> → CO<sub>2</sub> &nbsp; ΔH = −283 kJ. Qual o ΔH para C + ½O<sub>2</sub> → CO?</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) −677 kJ</button>
+                            <button class="opt" onclick="ans(this,false)">B) −111 kJ</button>
+                            <button class="opt" onclick="ans(this,true)">C) −111 kJ &nbsp;(I) − (II) invertida</button>
+                            <button class="opt" onclick="ans(this,false)">D) +111 kJ</button>
+                        </div>
+                        <div class="qfb">Use (I) direta e (II) invertida: C+O<sub>2</sub>→CO<sub>2</sub> (−394) + CO<sub>2</sub>→CO+½O<sub>2</sub> (+283). O CO<sub>2</sub> cancela. ΔH = −394 + 283 = −111 kJ.</div>
+                    </div>
+
+                    <div class="qblock" data-q="7">
+                        <div class="qnum">07 / 10</div>
+                        <div class="qtext">ΔH°f(H<sub>2</sub>O(g)) = −242 kJ/mol e ΔH°f(H<sub>2</sub>O(l)) = −286 kJ/mol. Qual o ΔH para H<sub>2</sub>O(g) → H<sub>2</sub>O(l)?</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) +44 kJ</button>
+                            <button class="opt" onclick="ans(this,true)">B) −44 kJ</button>
+                            <button class="opt" onclick="ans(this,false)">C) −528 kJ</button>
+                            <button class="opt" onclick="ans(this,false)">D) +286 kJ</button>
+                        </div>
+                        <div class="qfb">ΔH = ΔHf(produto) − ΔHf(reagente) = −286 − (−242) = −286 + 242 = −44 kJ. (Condensação libera calor → exotérmica ✓)</div>
+                    </div>
+
+                    <div class="qblock" data-q="8">
+                        <div class="qnum">08 / 10</div>
+                        <div class="qtext">100 g de água (c = 4,18 J/g·°C) aquecem de 20 °C a 70 °C. Qual o calor absorvido?</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) 209 J</button>
+                            <button class="opt" onclick="ans(this,false)">B) 2.090 J</button>
+                            <button class="opt" onclick="ans(this,true)">C) 20.900 J</button>
+                            <button class="opt" onclick="ans(this,false)">D) 418 J</button>
+                        </div>
+                        <div class="qfb">Q = m·c·ΔT = 100 × 4,18 × (70−20) = 100 × 4,18 × 50 = 20.900 J = 20,9 kJ.</div>
+                    </div>
+
+                    <div class="qblock" data-q="9">
+                        <div class="qnum">09 / 10</div>
+                        <div class="qtext">Qual afirmativa sobre a Lei de Hess está correta?</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) Só vale para reações exotérmicas</button>
+                            <button class="opt" onclick="ans(this,true)">B) O ΔH independe do caminho — depende apenas do estado inicial e final</button>
+                            <button class="opt" onclick="ans(this,false)">C) As equações intermediárias não podem ser invertidas</button>
+                            <button class="opt" onclick="ans(this,false)">D) O ΔH total é sempre negativo</button>
+                        </div>
+                        <div class="qfb">Lei de Hess: a entalpia é uma função de estado — depende só de onde se começa e onde se termina, não do caminho. Equações podem ser invertidas (com inversão do sinal) e multiplicadas.</div>
+                    </div>
+
+                    <div class="qblock" data-q="10">
+                        <div class="qnum">10 / 10</div>
+                        <div class="qtext">Uma solução de ureia (não eletrólito, M = 60 g/mol) tem 60 g dissolvidos em 1 kg de água. Qual o ΔT<sub>f</sub>? (K<sub>f</sub> = 1,86)</div>
+                        <div class="opts">
+                            <button class="opt" onclick="ans(this,false)">A) 0,93 °C</button>
+                            <button class="opt" onclick="ans(this,false)">B) 3,72 °C</button>
+                            <button class="opt" onclick="ans(this,true)">C) 1,86 °C</button>
+                            <button class="opt" onclick="ans(this,false)">D) 0,31 °C</button>
+                        </div>
+                        <div class="qfb">n = 60/60 = 1 mol. m = 1/1 = 1 mol/kg. i = 1 (não eletrólito). ΔT<sub>f</sub> = 1,86 × 1 × 1 = 1,86 °C.</div>
+                    </div>
+
+                    <div class="qblock" data-q="result" style="text-align:center;padding:32px 24px;">
+                        <div style="font-size:2rem;margin-bottom:12px;">⚗️</div>
+                        <div class="score-n" id="sn"></div>
+                        <div class="score-msg" id="sm"></div>
+                        <button class="btn" onclick="restart()" style="margin-top:22px;">↺ Refazer</button>
+                    </div>
+
+                    <div class="quiz-nav">
+                        <button class="btn ghost" id="bp" onclick="prev()" disabled>← Anterior</button>
+                        <span style="font-family:var(--mono);font-size:.72rem;color:var(--muted);" id="qc">01 / 10</span>
+                        <button class="btn" id="bn" onclick="nxt()" disabled>Próxima →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        Química · Propriedades Coligativas &amp; Termoquímica · <em>Bons estudos 🧪</em>
+    </footer>
+
+    <button id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <script>
+        /* PROGRESS */
+        const ids = ['coligativas','tonoscopia','ebulio','vanthoff','termoquimica','hess','formulas','quiz'];
+        window.addEventListener('scroll', () => {
+        const p = Math.round(window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100);
+        document.getElementById('prog').style.width = p + '%';
+        document.getElementById('top').classList.toggle('show', window.scrollY > 300);
+        let cur = '';
+        ids.forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 60) cur = id; });
+        document.querySelectorAll('.sn').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#'+cur));
+        });
+
+        /* ACCORDION */
+        function tog(id) { document.getElementById(id).classList.toggle('open'); }
+
+        /* TABS */
+        function switchTab(tabId, _, btn) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('on'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+        document.getElementById(tabId).classList.add('on');
+        btn.classList.add('on');
+        }
+
+        /* CHECKLIST */
+        function chk(el) {
+        el.classList.toggle('chk');
+        el.querySelector('.cb').textContent = el.classList.contains('chk') ? '✓' : '';
+        }
+
+        /* QUIZ */
+        let cur = 1, score = 0, amap = {};
+        const TOTAL = 10;
+
+        function ans(btn, ok) {
+        const q = btn.closest('.qblock');
+        const n = parseInt(q.dataset.q);
+        if (amap[n]) return;
+        amap[n] = true;
+        q.querySelectorAll('.opt').forEach(o => o.disabled = true);
+        const fb = q.querySelector('.qfb');
+        fb.classList.add('on');
+        if (ok) {
+        btn.classList.add('correct'); fb.classList.add('ok');
+        fb.textContent = '✓ ' + fb.textContent; score++;
+        } else {
+        btn.classList.add('wrong'); fb.classList.add('nok');
+        fb.textContent = '✗ ' + fb.textContent;
+        q.querySelectorAll('.opt').forEach(o => { if (o.getAttribute('onclick').includes('true')) o.classList.add('correct'); });
+        }
+        document.getElementById('bn').disabled = false;
+        }
+
+        function goQ(n) {
+        document.querySelectorAll('.qblock').forEach(q => q.classList.remove('on'));
+        cur = n;
+        if (n > TOTAL) { showRes(); return; }
+        document.querySelector(`.qblock[data-q="${n}"]`).classList.add('on');
+        document.getElementById('qc').textContent = String(n).padStart(2,'0') + ' / ' + TOTAL;
+        document.getElementById('bp').disabled = n === 1;
+        document.getElementById('bn').disabled = !amap[n];
+        document.getElementById('bn').textContent = n === TOTAL ? 'Ver Resultado →' : 'Próxima →';
+        }
+
+        function nxt() { goQ(cur < TOTAL ? cur + 1 : TOTAL + 1); }
+        function prev() { if (cur > 1) goQ(cur - 1); }
+
+        function showRes() {
+        document.querySelectorAll('.qblock').forEach(q => q.classList.remove('on'));
+        document.querySelector('.qblock[data-q="result"]').classList.add('on');
+        document.getElementById('sn').textContent = score + ' / ' + TOTAL;
+        const msgs = [[0,5,'Revise as fórmulas e tente de novo.'],[6,7,'Bom progresso — foca nos erros.'],[8,9,'Muito bem! Está dominando.'],[10,10,'100%! Perfeito. 🧪']];
+        document.getElementById('sm').textContent = msgs.find(([a,b]) => score>=a && score<=b)?.[2] || '';
+        document.getElementById('bn').disabled = true;
+        document.getElementById('bp').disabled = true;
+        document.getElementById('qc').textContent = '—';
+        }
+
+        function restart() {
+        score = 0; amap = {};
+        document.querySelectorAll('.opt').forEach(o => { o.disabled=false; o.classList.remove('correct','wrong'); });
+        document.querySelectorAll('.qfb').forEach(f => { f.classList.remove('on','ok','nok'); f.textContent = f.textContent.replace(/^(✓ |✗ )/, ''); });
+        goQ(1);
+        document.getElementById('qs').textContent = '10 questões · coligativas e termoquímica · estilo vestibular';
+        }
+    </script>
+</body>
+</html>
